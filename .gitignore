@@ -1,0 +1,67 @@
+# --- WAVE local data (never commit) ---
+# Passwords, vault, logs, memory, sessions, caches, browser profiles,
+# trash, screenshots, reports, tools, mobile state: all stay on the PC.
+/data/
+/reports/
+/tools/
+/logs/
+data/wave_data.json
+data/vault.json
+data/actions.log
+data/memory.db
+data/mobile.json
+data/voice.json
+data/usage.json
+data/notify.json
+data/pc_control.json
+data/web_sites.json
+data/sessions/
+data/screenshots/
+data/browser/
+data/cache/
+data/trash/
+*.log
+
+# --- Secrets and keys ---
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+id_rsa
+id_ed25519
+credentials.json
+secrets.json
+
+# --- Build output and binaries ---
+/dist/
+/build/
+*.spec
+*.exe
+*.apk
+*.ipa
+*.jar
+*.dll
+*.so
+*.dylib
+
+# --- Python caches and test output ---
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+# --- Editor / OS files ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

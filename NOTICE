@@ -1,0 +1,115 @@
+WAVE third-party credits
+========================
+
+WAVE Phase 15 uses small, adapted parts of two open-source projects.
+Only free, no-API-key sources and modules are used. Heavy frameworks and
+API-key-only modules were not copied.
+
+1. theHarvester
+---------------
+Repository: https://github.com/laramies/theHarvester
+License: GNU General Public License v2.0 (GPL-2.0)
+License file: wave/third_party/theharvester/LICENSE
+Copyright: theHarvester contributors
+
+Adapted files and ideas:
+- theHarvester/discovery/crtsh.py (crt.sh query and name_value parsing)
+- theHarvester/discovery/certspottersearch.py (Cert Spotter query and dns_names parsing)
+- theHarvester/discovery/commoncrawl.py (Common Crawl index and JSON-lines parsing)
+- theHarvester/discovery/hackertarget.py (hostsearch parsing)
+- theHarvester/discovery/waybackarchive.py (Wayback CDX URL parsing)
+- theHarvester/discovery/robtex.py (Robtex free API JSON-lines parsing)
+- theHarvester/discovery/duckduckgosearch.py and mojeek.py (keyless search results)
+- theHarvester/discovery/dnssearch.py (DNS record helpers)
+- theHarvester/lib/hostnames.py (scoped hostname normalising)
+- theHarvester/parsers/myparser.py (text-to-hostname parsing)
+
+These files are GPL-2.0. The adapted code lives in
+wave/third_party/theharvester/ and keeps the GPL-2.0 license.
+
+2. SpiderFoot
+-------------
+Repository: https://github.com/smicallef/spiderfoot
+License: MIT
+License file: wave/third_party/spiderfoot/LICENSE
+Copyright: Steve Micallef and SpiderFoot contributors
+
+Adapted modules:
+- modules/sfp_dnsresolve.py (DNS resolve and reverse DNS)
+- modules/sfp_whois.py (WHOIS lookup and registrar)
+- modules/sfp_sslcert.py (SSL certificate and SAN handling)
+- modules/sfp_pageinfo.py (page regexps: forms, password fields, JavaScript)
+- modules/sfp_strangeheaders.py (standard HTTP header list and strange headers)
+- modules/sfp_emailformat.py (public email format hints)
+- modules/sfp_duckduckgo.py (public search description results)
+- modules/sfp_spider.py and spiderfoot/helpers.py (robots.txt parsing)
+- modules/sfp_accounts.py (site profile check pattern; WAVE uses a small local site list)
+
+These files are MIT. The adapted code lives in wave/third_party/spiderfoot/
+and keeps the MIT license.
+
+No SpiderFoot framework, no theHarvester API-key source, and no paid source
+is included. No Social Analyzer or Holehe code is copied; WAVE self-check is a
+small light implementation of the same public-page idea.
+
+3. REA
+------
+Repository: https://github.com/morluto/rea
+License: MIT
+License file: wave/third_party/rea/LICENSE
+Copyright: Copyright (c) 2026 morluto
+
+Adapted files (Node/TypeScript logic ported to Python, static/read-only parts
+only; REA UI, extension, MCP server and tool orchestration are not copied):
+- src/domain/zipPackageFormat.ts (ZIP signatures and package families)
+- src/domain/binaryContainer.ts, src/domain/dosMz.ts,
+  src/domain/binaryTarget.ts, src/domain/apple/machoContainer.ts
+  (ELF/MZ/PE/Mach-O magic and header recognizer order)
+- src/domain/artifactFormatRecognition.ts (recognizer ordering)
+- src/android/AndroidManifestComponents.ts and
+  src/android/AndroidManifestComponentDetails.ts (component name resolution,
+  exported literal/default rules, intent-filter actions/categories)
+- src/domain/android/dexTypes.ts (DEX string/type/class tables)
+- src/apkSignature/ApkSignatureProvider.ts and
+  src/domain/apkSignature/* (v1 certificate entries and APK Signing Block)
+- src/native/pe/PeImportParser.ts, src/native/pe/PeCertificateParser.ts,
+  src/domain/native/peCertificates.ts (PE imports/exports/authenticode)
+- src/dotnet/ManagedTypeNames.ts, src/domain/managed/* (CLR metadata root,
+  #~ table rows, Assembly/TypeDef names)
+- src/native/elf/* (ELF header/section/symbol layout)
+- src/electron/ElectronFuseReader.ts,
+  src/artifacts/javascript/JavaScriptArtifactFiles.ts,
+  src/javascript/sourceMaps/TraceSourceMap.ts (JS/Electron identity and
+  source-map discovery)
+- src/application/BrowserEvidence.ts, WebNetworkCapturePort.ts,
+  WebSourceLocationService.ts, SourceLimitations.ts (browser requests,
+  headers, cookies, third-party domains, limitations)
+
+These files are MIT. The adapted Python code lives in wave/third_party/rea/
+and keeps the MIT license.
+
+No REA framework, no Node.js dependency, no browser extension and no heavy
+optional tool package (jadx/apktool/JDK/androguard/objdump/Ghidra) is included
+or installed by default.
+
+4. God's Eye View
+----------------
+Repository: https://github.com/bilawalsidhu/gods-eye-view
+License: MIT
+License file: wave/third_party/gods_eye_view/LICENSE
+Copyright: Copyright (c) 2026 Bilawal Sidhu
+
+Adapted logic (static feed parsing and validation only; the Vue/Cesium app,
+Node server, Electron shell and API-key providers are not copied):
+- src/layers/earthquakes/records.js (USGS GeoJSON validation/normalisation)
+- src/data/regionalModel.js (Open-Meteo current weather normalisation and
+  WMO weather-code labels)
+- src/data/adsbLolFallback.js (adsb.lol aircraft records)
+- server/providers/cctv/quebec.js (public camera catalog validation)
+- src/layers/satellites/orbits.js and src/sources/tle.js (TLE fields)
+
+These files are MIT. The adapted Python code lives in
+wave/third_party/gods_eye_view/ and keeps the MIT license. WAVE adds its own
+small Kepler/J2 propagator with no satellite.js or heavy map package.
+Only free, keyless public feeds are used. OpenSky API key and paid AIS feeds
+are disabled. No private cameras or personal tracking data are included.

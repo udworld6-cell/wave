@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{name}}</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #0d1117;
+      color: #e6edf3;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    h1 { margin: 4px 0; font-size: 1.2rem; }
+    #wrap { width: 100%; max-width: 520px; }
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #111a26;
+      border: 1px solid #2a3b52;
+      border-radius: 10px;
+    }
+    .bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    button {
+      background: #2f81f7;
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .pad {
+      display: grid;
+      grid-template-columns: repeat(3, 48px);
+      gap: 6px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+    .pad button { height: 44px; background: #1c2733; padding: 0; }
+    p.hint { margin: 8px 0 0; color: #8b98a5; font-size: 0.82rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <h1>{{name}}</h1>
+  <div id="wrap">
+    <canvas id="game" width="480" height="320" aria-label="Game canvas"></canvas>
+    <div class="bar">
+      <span>Score: <b id="score">0</b></span>
+      <button id="restart" type="button">Restart</button>
+    </div>
+    <div class="pad">
+      <span></span>
+      <button data-dir="up" type="button">Up</button>
+      <span></span>
+      <button data-dir="left" type="button">Left</button>
+      <button data-dir="down" type="button">Down</button>
+      <button data-dir="right" type="button">Right</button>
+    </div>
+    <p class="hint">Arrow keys, WASD, ya buttons. Coin pakdo. 20 second ka round.</p>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    var canvas = document.getElementById("game");
+    var ctx = canvas.getContext("2d");
+    var scoreEl = document.getElementById("score");
+    var W = canvas.width;
+    var H = canvas.height;
+
+    var player = { x: 40, y: 40, size: 22, speed: 200 };
+    var coin = { x: 200, y: 120, size: 14 };
+    var keys = {};
+    var score = 0;
+    var timeLeft = 20;
+    var over = false;
+    var last = 0;
+
+    function placeCoin() {
+      coin.x = 20 + Math.random() * (W - 54);
+      coin.y = 20 + Math.random() * (H - 54);
+    }
+
+    function reset() {
+      player.x = 40;
+      player.y = 40;
+      score = 0;
+      timeLeft = 20;
+      over = false;
+      last = 0;
+      scoreEl.textContent = "0";
+      placeCoin();
+    }
+
+    function clamp() {
+      player.x = Math.max(0, Math.min(W - player.size, player.x));
+      player.y = Math.max(0, Math.min(H - player.size, player.y));
+    }
+
+    function hit() {
+      var cx = coin.x + coin.size / 2;
+      var cy = coin.y + coin.size / 2;
+      var px = player.x + player.size / 2;
+      var py = player.y + player.size / 2;
+      return Math.abs(cx - px) < (player.size + coin.size) / 2 &&
+        Math.abs(cy - py) < (player.size + coin.size) / 2;
+    }
+
+    function update(dt) {
+      if (over) {
+        return;
+      }
+      var dx = 0;
+      var dy = 0;
+      if (keys.ArrowLeft || keys.a) { dx -= 1; }
+      if (keys.ArrowRight || keys.d) { dx += 1; }
+      if (keys.ArrowUp || keys.w) { dy -= 1; }
+      if (keys.ArrowDown || keys.s) { dy += 1; }
+      if (dx && dy) {
+        dx *= 0.7071;
+        dy *= 0.7071;
+      }
+      player.x += dx * player.speed * dt;
+      player.y += dy * player.speed * dt;
+      clamp();
+
+      timeLeft -= dt;
+      if (timeLeft <= 0) {
+        over = true;
+        return;
+      }
+      if (hit()) {
+        score += 1;
+        scoreEl.textContent = String(score);
+        placeCoin();
+        timeLeft = Math.min(30, timeLeft + 2);
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+
+      ctx.fillStyle = "#f2cc60";
+      ctx.beginPath();
+      ctx.arc(coin.x + coin.size / 2, coin.y + coin.size / 2, coin.size / 2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#2f81f7";
+      ctx.fillRect(player.x, player.y, player.size, player.size);
+
+      ctx.fillStyle = "#8b98a5";
+      ctx.font = "14px system-ui, sans-serif";
+      ctx.fillText("Time: " + Math.max(0, Math.ceil(timeLeft)) + "s", 12, H - 12);
+
+      if (over) {
+        ctx.fillStyle = "rgba(13, 17, 23, 0.75)";
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "#e6edf3";
+        ctx.textAlign = "center";
+        ctx.font = "20px system-ui, sans-serif";
+        ctx.fillText("Game over", W / 2, H / 2 - 10);
+        ctx.font = "14px system-ui, sans-serif";
+        ctx.fillText("Score: " + score + " - Restart dabao", W / 2, H / 2 + 18);
+        ctx.textAlign = "left";
+      }
+    }
+
+    function frame(now) {
+      if (!last) {
+        last = now;
+      }
+      var dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      update(dt);
+      draw();
+      requestAnimationFrame(frame);
+    }
+
+    window.addEventListener("keydown", function (event) {
+      keys[event.key] = true;
+      if ([" ", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].indexOf(event.key) >= 0) {
+        event.preventDefault();
+      }
+    });
+    window.addEventListener("keyup", function (event) {
+      keys[event.key] = false;
+    });
+
+    var dirKeys = { up: "ArrowUp", down: "ArrowDown", left: "ArrowLeft", right: "ArrowRight" };
+    Array.prototype.forEach.call(document.querySelectorAll("[data-dir]"), function (btn) {
+      var key = dirKeys[btn.getAttribute("data-dir")];
+      function press(event) {
+        event.preventDefault();
+        keys[key] = true;
+      }
+      function release(event) {
+        event.preventDefault();
+        keys[key] = false;
+      }
+      btn.addEventListener("touchstart", press, { passive: false });
+      btn.addEventListener("touchend", release);
+      btn.addEventListener("mousedown", press);
+      btn.addEventListener("mouseup", release);
+      btn.addEventListener("mouseleave", release);
+    });
+
+    document.getElementById("restart").addEventListener("click", reset);
+
+    reset();
+    requestAnimationFrame(frame);
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{name}}</title>
+  <meta name="description" content="{{name}} - a small site made with WAVE.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>{{name}}</h1>
+    <p class="tagline">{{tagline}}</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Namaste</h2>
+      <p>Ye aapka naya website hai. Text badalne ke liye <code>index.html</code> kholo.</p>
+      <p>Rang badalne ke liye <code>style.css</code> kholo.</p>
+      <button id="hello" type="button">Ek message dikhao</button>
+      <p id="out" class="out" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+      <h2>Agla kadam</h2>
+      <ul>
+        <li>Apna naam aur kaam likho.</li>
+        <li>Ek photo jodo: <code>&lt;img src="photo.jpg" alt="..."&gt;</code></li>
+        <li>Page ko phone par kholo aur check karo.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> {{name}}</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# WAVE needs Python 3.6 or newer.
+#
+# Phase 2 uses Playwright as the browser engine.
+# Phase 3 uses cryptography to encrypt API keys.
+#
+# You do not have to install these by hand.
+#     python -m wave setup        (browser engine, shows size, waits for ok)
+#     python -m pip install cryptography
+#
+playwright>=1.40
+cryptography>=41
