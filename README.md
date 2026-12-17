@@ -1,6 +1,7 @@
 # WAVE 🌊
 
 **Version 1.23.0 (Phase 22)** · **Tests: 434 passed, 3 skipped** · Local-first · Standard-library core · Windows, Linux and macOS
+**Team: UD team**
 
 WAVE is a personal AI agent with a terminal CLI and a JARVIS-style GUI.
 It runs from one folder on your PC. No paid API is required and no WAVE server runs outside your PC. Chromium is the browser engine on every OS.
